@@ -25,11 +25,16 @@
     }
     main { width: min(960px, 100%); margin: 0 auto; }
     h1 { margin: 0 0 .5rem; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.03em; }
-    .intro { margin: 0 0 2rem; color: var(--muted); max-width: 44rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
-    a {
+    .intro { margin: 0 0 .75rem; color: var(--muted); max-width: 48rem; }
+    .sort-note { margin: 0 0 2rem; color: var(--accent); font-size: .9rem; }
+    .timeline { display: grid; gap: .85rem; margin: 0; padding: 0; list-style: none; }
+    .timeline a {
       display: block;
-      padding: 1.1rem 1.2rem;
+      display: grid;
+      grid-template-columns: 3.5rem 1fr;
+      gap: 1rem;
+      align-items: start;
+      padding: 1rem 1.1rem;
       color: var(--text);
       text-decoration: none;
       background: color-mix(in srgb, var(--card) 92%, transparent);
@@ -37,28 +42,31 @@
       border-radius: .8rem;
       transition: border-color .15s ease, transform .15s ease;
     }
-    a:hover, a:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
-    strong { display: block; color: var(--accent); margin-bottom: .3rem; }
-    span { display: block; color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+    .timeline a:hover, .timeline a:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+    .iteration-number { color: var(--accent); font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+    .iteration-details strong { display: block; color: var(--text); margin-bottom: .25rem; }
+    .iteration-details time, .filename { display: block; color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+    .filename { margin-top: .15rem; }
     footer { margin-top: 2rem; color: var(--muted); font-size: .9rem; }
   </style>
 </head>
 <body>
   <main>
     <h1>Vancouver Solar System Walks</h1>
-    <p class="intro">Interactive maps, route experiments, and planning tools for a solar system walk along the Vancouver Seawall.</p>
-    <section class="grid" aria-label="HTML pages">
-      <a href="vancouver_solar_system_planner.html"><strong>Vancouver Solar System Seawall Planner</strong><span>vancouver_solar_system_planner.html</span></a>
-      <a href="full_seawall_planet_walk.html"><strong>Full Seawall Solar System Walk</strong><span>full_seawall_planet_walk.html</span></a>
-      <a href="vancouver_seawall_even_planets.html"><strong>Vancouver Seawall Solar System Walk</strong><span>vancouver_seawall_even_planets.html</span></a>
-      <a href="vancouver_seawall_perimeter_even_planets_v2.html"><strong>Vancouver Seawall Solar System Walk V2</strong><span>vancouver_seawall_perimeter_even_planets_v2.html</span></a>
-      <a href="vancouver_traced_reference_planets.html"><strong>Traced Vancouver Seawall Solar System</strong><span>vancouver_traced_reference_planets.html</span></a>
-      <a href="vancouver_planet_walk.html"><strong>Vancouver Planet Walk</strong><span>vancouver_planet_walk.html</span></a>
-      <a href="new_traced_red_route_map.html"><strong>Screenshot-traced Vancouver Seawall Route</strong><span>new_traced_red_route_map.html</span></a>
-      <a href="vancouver_red_screenshot_reproduced_vector.html"><strong>Vancouver Red Screenshot Route as Vector</strong><span>vancouver_red_screenshot_reproduced_vector.html</span></a>
-      <a href="seawall_gpx_preview.html"><strong>Seawall GPX Preview</strong><span>seawall_gpx_preview.html</span></a>
-      <a href="ruislip-and-global-inspiration.html"><strong>Ruislip and Global Inspiration Notes</strong><span>ruislip-and-global-inspiration.html</span></a>
-    </section>
+    <p class="intro">Interactive maps, route experiments, and planning tools for a solar system walk along the Vancouver Seawall. These pages are a series of AI-assisted prototype iterations, captured as the concept was refined.</p>
+    <p class="sort-note">Ordered from oldest to newest by each file's local creation time (PDT, UTC-07:00).</p>
+    <ol class="timeline" aria-label="AI-assisted prototype iterations">
+      <li><a href="vancouver_planet_walk.html"><div class="iteration-number">01</div><div class="iteration-details"><strong>Vancouver Planet Walk</strong><time datetime="2026-07-17T23:39:14-07:00">Created Jul 17, 2026 at 11:39:14 PM PDT</time><span class="filename">vancouver_planet_walk.html</span></div></a></li>
+      <li><a href="vancouver_solar_system_planner.html"><div class="iteration-number">02</div><div class="iteration-details"><strong>Vancouver Solar System Seawall Planner</strong><time datetime="2026-07-17T23:45:33-07:00">Created Jul 17, 2026 at 11:45:33 PM PDT</time><span class="filename">vancouver_solar_system_planner.html</span></div></a></li>
+      <li><a href="vancouver_seawall_even_planets.html"><div class="iteration-number">03</div><div class="iteration-details"><strong>Vancouver Seawall Solar System Walk</strong><time datetime="2026-07-18T00:10:29-07:00">Created Jul 18, 2026 at 12:10:29 AM PDT</time><span class="filename">vancouver_seawall_even_planets.html</span></div></a></li>
+      <li><a href="vancouver_seawall_perimeter_even_planets_v2.html"><div class="iteration-number">04</div><div class="iteration-details"><strong>Vancouver Seawall Solar System Walk V2</strong><time datetime="2026-07-18T00:16:45-07:00">Created Jul 18, 2026 at 12:16:45 AM PDT</time><span class="filename">vancouver_seawall_perimeter_even_planets_v2.html</span></div></a></li>
+      <li><a href="vancouver_traced_reference_planets.html"><div class="iteration-number">05</div><div class="iteration-details"><strong>Traced Vancouver Seawall Solar System</strong><time datetime="2026-07-18T00:23:50-07:00">Created Jul 18, 2026 at 12:23:50 AM PDT</time><span class="filename">vancouver_traced_reference_planets.html</span></div></a></li>
+      <li><a href="new_traced_red_route_map.html"><div class="iteration-number">06</div><div class="iteration-details"><strong>Screenshot-traced Vancouver Seawall Route</strong><time datetime="2026-07-18T00:47:02-07:00">Created Jul 18, 2026 at 12:47:02 AM PDT</time><span class="filename">new_traced_red_route_map.html</span></div></a></li>
+      <li><a href="vancouver_red_screenshot_reproduced_vector.html"><div class="iteration-number">07</div><div class="iteration-details"><strong>Vancouver Red Screenshot Route as Vector</strong><time datetime="2026-07-18T00:49:51-07:00">Created Jul 18, 2026 at 12:49:51 AM PDT</time><span class="filename">vancouver_red_screenshot_reproduced_vector.html</span></div></a></li>
+      <li><a href="seawall_gpx_preview.html"><div class="iteration-number">08</div><div class="iteration-details"><strong>Seawall GPX Preview</strong><time datetime="2026-07-18T01:47:01-07:00">Created Jul 18, 2026 at 1:47:01 AM PDT</time><span class="filename">seawall_gpx_preview.html</span></div></a></li>
+      <li><a href="full_seawall_planet_walk.html"><div class="iteration-number">09</div><div class="iteration-details"><strong>Full Seawall Solar System Walk</strong><time datetime="2026-07-18T02:06:30-07:00">Created Jul 18, 2026 at 2:06:30 AM PDT</time><span class="filename">full_seawall_planet_walk.html</span></div></a></li>
+      <li><a href="ruislip-and-global-inspiration.html"><div class="iteration-number">10</div><div class="iteration-details"><strong>Ruislip and Global Inspiration Notes</strong><time datetime="2026-07-18T10:10:48-07:00">Created Jul 18, 2026 at 10:10:48 AM PDT</time><span class="filename">ruislip-and-global-inspiration.html</span></div></a></li>
+    </ol>
     <footer>All source files, route data, and image assets are available in the public repository.</footer>
   </main>
 </body>
