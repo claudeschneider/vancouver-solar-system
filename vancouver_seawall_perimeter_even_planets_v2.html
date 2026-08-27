@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Vancouver Seawall Solar System Walk V2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+html, body { height: 100%; margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+#app { display: grid; grid-template-columns: 350px 1fr; height: 100%; }
+#panel { padding: 16px; overflow: auto; background: #f8fafc; border-right: 1px solid #dbe3ef; }
+#map { height: 100%; }
+h1 { font-size: 20px; margin: 0 0 8px; line-height: 1.15; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: #475569; margin: 20px 0 8px; }
+p, li { font-size: 13px; line-height: 1.4; color: #334155; }
+.stat { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 6px 0; font-size: 13px; }
+.stat b { color: #0f172a; }
+.table { width: 100%; border-collapse: collapse; font-size: 12px; background: white; border: 1px solid #e2e8f0; }
+.table th, .table td { padding: 6px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+.table th { background: #e2e8f0; }
+button { padding: 7px 10px; border: 1px solid #cbd5e1; background: white; border-radius: 6px; cursor: pointer; margin: 3px 3px 3px 0; }
+button:hover { background: #e2e8f0; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 999px; margin-right: 5px; }
+.leaflet-tooltip.planet-label { border: 0; border-radius: 7px; box-shadow: 0 1px 5px #0004; font-weight: 750; padding: 5px 8px; }
+.leaflet-tooltip.sun-label { background: #fff7ed; border: 1px solid #fb923c; color: #9a3412; box-shadow: 0 1px 5px #0004; font-weight: 800; }
+.note { background: #fff7ed; border: 1px solid #fed7aa; padding: 10px; border-radius: 8px; color: #9a3412; }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="panel">
+    <h1>Vancouver Seawall Solar System Walk V2</h1>
+    <p>This iteration uses a hand-traced waterfront perimeter route, no draggable planning pins, and evenly spaced planets from Coal Harbour to Vanier Park.</p>
+    <div class="note">Sun stays fixed at Science World. Planet sizes still use the 40 m Science World sphere scale.</div>
+    <h2>Route</h2>
+    <div class="stat"><span>Route length</span><b id="routeKm"></b></div>
+    <div class="stat"><span>Planet spacing</span><b id="spacingKm"></b></div>
+    <div class="stat"><span>Planet order</span><b>Coal Harbour to Vanier</b></div>
+    <button id="fitBtn">Fit route</button>
+    <button id="labelsBtn">Toggle labels</button>
+    <h2>Planets</h2>
+    <table class="table"><thead><tr><th>Planet</th><th>Route km</th><th>Model size</th></tr></thead><tbody id="rows"></tbody></table>
+    <h2>Design choice</h2>
+    <p>The astronomical distance scale is intentionally not used for positions. The walk is an exhibit cadence, with a new planet about every few kilometres.</p>
+  </aside>
+  <main id="map"></main>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const DATA = {"route": [[49.29135, -123.1211], [49.2927, -123.1214], [49.29415, -123.12115], [49.2961, -123.1202], [49.29825, -123.1187], [49.30065, -123.1169], [49.3031, -123.1154], [49.3062, -123.1139], [49.3091, -123.11415], [49.31095, -123.11625], [49.31195, -123.11995], [49.3124, -123.1247], [49.31315, -123.1302], [49.31435, -123.1364], [49.3149, -123.14255], [49.31425, -123.14845], [49.31215, -123.15395], [49.3092, -123.15885], [49.30625, -123.1608], [49.3029, -123.16085], [49.29935, -123.15895], [49.2961, -123.15535], [49.29265, -123.15115], [49.2891, -123.1471], [49.2864, -123.14375], [49.28445, -123.14245], [49.28215, -123.14115], [49.2797, -123.1396], [49.2777, -123.13755], [49.2762, -123.13485], [49.27465, -123.13135], [49.27335, -123.12705], [49.2727, -123.1229], [49.27255, -123.119], [49.27315, -123.11545], [49.2746, -123.1116], [49.27525, -123.1082], [49.27485, -123.1056], [49.2734, -123.10385], [49.27245, -123.10385], [49.27125, -123.1059], [49.27055, -123.1093], [49.26975, -123.1133], [49.26875, -123.1179], [49.26765, -123.1229], [49.26665, -123.1283], [49.26695, -123.1332], [49.26845, -123.13735], [49.27035, -123.14025], [49.27055, -123.13525], [49.26985, -123.13975], [49.26925, -123.1443], [49.26875, -123.1485], [49.2695, -123.15185], [49.27155, -123.15425], [49.27435, -123.15485], [49.2761, -123.15225], [49.27695, -123.1482], [49.27678, -123.14436]], "sun": {"name": "Sun", "coord": [49.2734, -123.10385], "place": "Science World geodesic sphere"}, "planets": [{"name": "Mercury", "diameter_km": 4879, "color": "#9ca3af", "coord": [49.29135, -123.1211], "route_km": 0.0, "diameter_m": 0.1401306814102104}, {"name": "Venus", "diameter_km": 12104, "color": "#facc15", "coord": [49.31197818060284, -123.12024746191884], "route_km": 2.646998257161995, "diameter_m": 0.3476412723486752}, {"name": "Earth", "diameter_km": 12742, "color": "#2563eb", "coord": [49.31154656419144, -123.15495231710574], "route_km": 5.29399651432399, "diameter_m": 0.36596539096718605}, {"name": "Mars", "diameter_km": 6779, "color": "#dc2626", "coord": [49.29135887869159, -123.14967703061998], "route_km": 7.940994771485986, "diameter_m": 0.19470094061894164}, {"name": "Jupiter", "diameter_km": 139820, "color": "#b45309", "coord": [49.27346926098845, -123.1274444786541], "route_km": 10.58799302864798, "diameter_m": 4.015796653981475}, {"name": "Saturn", "diameter_km": 116460, "color": "#eab308", "coord": [49.26998688386372, -123.11211558068138], "route_km": 13.234991285809976, "diameter_m": 3.3448696776046525}, {"name": "Uranus", "diameter_km": 50724, "color": "#67e8f9", "coord": [49.270441036832786, -123.13595047750351], "route_km": 15.881989542971972, "diameter_m": 1.4568535937387808}, {"name": "Neptune", "diameter_km": 49244, "color": "#1d4ed8", "coord": [49.27678, -123.14436], "route_km": 18.52898780013397, "diameter_m": 1.4143462339340849}], "total_km": 18.52898780013397};
+const map = L.map('map').setView([49.286, -123.132], 13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 20, attribution: '&copy; OpenStreetMap contributors'}).addTo(map);
+const route = L.polyline(DATA.route, {color: '#dc2626', weight: 8, opacity: .93, lineJoin: 'round'}).addTo(map);
+L.polyline(DATA.route, {color: '#fed7aa', weight: 3, opacity: .9, lineJoin: 'round'}).addTo(map);
+const markers = L.layerGroup().addTo(map);
+const labels = L.layerGroup().addTo(map);
+let labelsOn = true;
+function markerRadius(m) { return Math.max(7, Math.min(26, 5 + m * 3)); }
+L.circleMarker(DATA.sun.coord, {radius: 24, color: '#f97316', fillColor: '#facc15', fillOpacity: .92, weight: 5}).addTo(markers).bindPopup(`<b>Sun</b><br>${DATA.sun.place}`)
+ .bindTooltip('Sun at Science World', {permanent: true, className: 'sun-label', direction: 'top'}).addTo(labels);
+for (const p of DATA.planets) {
+  L.circleMarker(p.coord, {radius: markerRadius(p.diameter_m), color: p.color, fillColor: p.color, fillOpacity: .9, weight: 4}).addTo(markers)
+    .bindPopup(`<b>${p.name}</b><br>Route position: ${p.route_km.toFixed(2)} km<br>Model diameter: ${p.diameter_m.toFixed(p.diameter_m < 1 ? 2 : 1)} m`)
+    .bindTooltip(p.name, {permanent: true, className: 'planet-label', direction: 'top'}).addTo(labels);
+}
+document.getElementById('routeKm').textContent = `${DATA.total_km.toFixed(2)} km`;
+document.getElementById('spacingKm').textContent = `${(DATA.total_km / 7).toFixed(2)} km`;
+document.getElementById('rows').innerHTML = DATA.planets.map(p => `<tr><td><span class="dot" style="background:${p.color}"></span>${p.name}</td><td>${p.route_km.toFixed(2)} km</td><td>${p.diameter_m.toFixed(p.diameter_m < 1 ? 2 : 1)} m</td></tr>`).join('');
+document.getElementById('fitBtn').onclick = () => map.fitBounds(route.getBounds(), {padding: [22,22]});
+document.getElementById('labelsBtn').onclick = () => { labelsOn ? map.removeLayer(labels) : labels.addTo(map); labelsOn = !labelsOn; };
+map.fitBounds(route.getBounds(), {padding: [22,22]});
+</script>
+</body>
+</html>

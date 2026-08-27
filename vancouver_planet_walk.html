@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_9588812c45e9cb1987949192ecd3a656 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_9588812c45e9cb1987949192ecd3a656" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_9588812c45e9cb1987949192ecd3a656 = L.map(
+                "map_9588812c45e9cb1987949192ecd3a656",
+                {
+                    center: [49.285, -123.125],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_9588812c45e9cb1987949192ecd3a656);
+
+            
+
+        
+    
+            var tile_layer_4b9154139b9576671e873af4f7d75f7d = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_4b9154139b9576671e873af4f7d75f7d.addTo(map_9588812c45e9cb1987949192ecd3a656);
+        
+    
+            var poly_line_0ec19d9b4a9e013c77f790c8f404682a = L.polyline(
+                [[49.2895, -123.1166], [49.2995, -123.1235], [49.3142, -123.1411], [49.314, -123.1585], [49.302, -123.1565], [49.287, -123.1435], [49.2745, -123.1325], [49.271, -123.1185], [49.269, -123.1235], [49.2705, -123.1365], [49.2703, -123.135]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_9588812c45e9cb1987949192ecd3a656);
+        
+    
+            poly_line_0ec19d9b4a9e013c77f790c8f404682a.bindTooltip(
+                `<div>
+                     Vancouver Seawall Path
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0c1746d5b5ff2a6842222af83934f394 = L.circleMarker(
+                [49.2895, -123.1166],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(map_9588812c45e9cb1987949192ecd3a656);
+        
+    
+        var popup_ee8d369949c0d9bfeb7b39d277116301 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6ae61565f6926791ce92dccc0e821c85 = $(`<div id="html_6ae61565f6926791ce92dccc0e821c85" style="width: 100.0%; height: 100.0%;"><b>The Sun</b><br>Starting Point (Coal Harbour). Real scale: 40m wide!</div>`)[0];
+                popup_ee8d369949c0d9bfeb7b39d277116301.setContent(html_6ae61565f6926791ce92dccc0e821c85);
+            
+        
+
+        circle_marker_0c1746d5b5ff2a6842222af83934f394.bindPopup(popup_ee8d369949c0d9bfeb7b39d277116301)
+        ;
+
+        
+    
+    
+            circle_marker_0c1746d5b5ff2a6842222af83934f394.bindTooltip(
+                `<div>
+                     The Sun
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_405685be143f15b4a2776b59c81af648 = L.circleMarker(
+                [49.2915, -123.1175],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_9588812c45e9cb1987949192ecd3a656);
+        
+    
+        var popup_b475b84b44e0392721b95731e0acb1cb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e0cf93e44b1a6de8ad37a1ce4b745da6 = $(`<div id="html_e0cf93e44b1a6de8ad37a1ce4b745da6" style="width: 100.0%; height: 100.0%;"><b>Mercury</b><br>0.29 km from Sun</div>`)[0];
+                popup_b475b84b44e0392721b95731e0acb1cb.setContent(html_e0cf93e44b1a6de8ad37a1ce4b745da6);
+            
+        
+
+        circle_marker_405685be143f15b4a2776b59c81af648.bindPopup(popup_b475b84b44e0392721b95731e0acb1cb)
+        ;
+
+        
+    
+    
+            circle_marker_405685be143f15b4a2776b59c81af648.bindTooltip(
+                `<div>
+                     Mercury
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8054d30a68f10557fab43a3408018646 = L.circleMarker(
+                [49.2935, -123.1185],
+                {"bubblingMouseEvents": true, "color": "yellow", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "yellow", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9588812c45e9cb1987949192ecd3a656);
+        
+    
+        var popup_5f521624bb22a3c5511b9ad0f41367b0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f5d0995848ef9833ec53a27a5bdcfa71 = $(`<div id="html_f5d0995848ef9833ec53a27a5bdcfa71" style="width: 100.0%; height: 100.0%;"><b>Venus</b><br>0.54 km from Sun</div>`)[0];
+                popup_5f521624bb22a3c5511b9ad0f41367b0.setContent(html_f5d0995848ef9833ec53a27a5bdcfa71);
+            
+        
+
+        circle_marker_8054d30a68f10557fab43a3408018646.bindPopup(popup_5f521624bb22a3c5511b9ad0f41367b0)
+        ;
+
+        
+    
+    
+            circle_marker_8054d30a68f10557fab43a3408018646.bindTooltip(
+                `<div>
+                     Venus
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bca7ff126b0d1e329dd9729fbfb2602c = L.circleMarker(
+                [49.2952, -123.1195],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_9588812c45e9cb1987949192ecd3a656);
+        
+    
+        var popup_9fb5e5593a393c1ec7301135ba770810 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_805c62c7228b6cca4a621d4870380eda = $(`<div id="html_805c62c7228b6cca4a621d4870380eda" style="width: 100.0%; height: 100.0%;"><b>Earth</b><br>0.73 km from Sun. Proportionate size: ~37 cm</div>`)[0];
+                popup_9fb5e5593a393c1ec7301135ba770810.setContent(html_805c62c7228b6cca4a621d4870380eda);
+            
+        
+
+        circle_marker_bca7ff126b0d1e329dd9729fbfb2602c.bindPopup(popup_9fb5e5593a393c1ec7301135ba770810)
+        ;
+
+        
+    
+    
+            circle_marker_bca7ff126b0d1e329dd9729fbfb2602c.bindTooltip(
+                `<div>
+                     Earth
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b91b18d97fbfc41d03a3a9a3718be9fd = L.circleMarker(
+                [49.2975, -123.1215],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_9588812c45e9cb1987949192ecd3a656);
+        
+    
+        var popup_986f91475f2d4ec677243f4e61257b1c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_84c8acb9dfc035b34622181596e03c17 = $(`<div id="html_84c8acb9dfc035b34622181596e03c17" style="width: 100.0%; height: 100.0%;"><b>Mars</b><br>1.12 km from Sun (Near Stanley Park entrance)</div>`)[0];
+                popup_986f91475f2d4ec677243f4e61257b1c.setContent(html_84c8acb9dfc035b34622181596e03c17);
+            
+        
+
+        circle_marker_b91b18d97fbfc41d03a3a9a3718be9fd.bindPopup(popup_986f91475f2d4ec677243f4e61257b1c)
+        ;
+
+        
+    
+    
+            circle_marker_b91b18d97fbfc41d03a3a9a3718be9fd.bindTooltip(
+                `<div>
+                     Mars
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_516ce1cdeca9151d755e8938a956853c = L.circleMarker(
+                [49.3135, -123.1385],
+                {"bubblingMouseEvents": true, "color": "brown", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "brown", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(map_9588812c45e9cb1987949192ecd3a656);
+        
+    
+        var popup_3c32d275f031a14dbf0e41554125c061 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_756fa2b99f1083917e0025516107e404 = $(`<div id="html_756fa2b99f1083917e0025516107e404" style="width: 100.0%; height: 100.0%;"><b>Jupiter</b><br>3.80 km from Sun (Near Brockton Point). Proportionate size: 4 meters!</div>`)[0];
+                popup_3c32d275f031a14dbf0e41554125c061.setContent(html_756fa2b99f1083917e0025516107e404);
+            
+        
+
+        circle_marker_516ce1cdeca9151d755e8938a956853c.bindPopup(popup_3c32d275f031a14dbf0e41554125c061)
+        ;
+
+        
+    
+    
+            circle_marker_516ce1cdeca9151d755e8938a956853c.bindTooltip(
+                `<div>
+                     Jupiter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c2dce9c7584144b4a10e8046dae61703 = L.circleMarker(
+                [49.309, -123.159],
+                {"bubblingMouseEvents": true, "color": "beige", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "beige", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_9588812c45e9cb1987949192ecd3a656);
+        
+    
+        var popup_026fec02e1b2b1ee8358cf4b0728b202 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2aca7dfa4352deb1c1d53f28e089ee61 = $(`<div id="html_2aca7dfa4352deb1c1d53f28e089ee61" style="width: 100.0%; height: 100.0%;"><b>Saturn</b><br>6.98 km from Sun (Backside of Stanley Park)</div>`)[0];
+                popup_026fec02e1b2b1ee8358cf4b0728b202.setContent(html_2aca7dfa4352deb1c1d53f28e089ee61);
+            
+        
+
+        circle_marker_c2dce9c7584144b4a10e8046dae61703.bindPopup(popup_026fec02e1b2b1ee8358cf4b0728b202)
+        ;
+
+        
+    
+    
+            circle_marker_c2dce9c7584144b4a10e8046dae61703.bindTooltip(
+                `<div>
+                     Saturn
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_590db8fd3d2bc452674fb32ec97eec75 = L.circleMarker(
+                [49.2715, -123.1225],
+                {"bubblingMouseEvents": true, "color": "lightblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "lightblue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_9588812c45e9cb1987949192ecd3a656);
+        
+    
+        var popup_b3d82c768de3321a8bb3bd19778eb4bf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5b959cda468f0971af768d259038b26d = $(`<div id="html_5b959cda468f0971af768d259038b26d" style="width: 100.0%; height: 100.0%;"><b>Uranus</b><br>14.05 km from Sun (Entering False Creek near Science World)</div>`)[0];
+                popup_b3d82c768de3321a8bb3bd19778eb4bf.setContent(html_5b959cda468f0971af768d259038b26d);
+            
+        
+
+        circle_marker_590db8fd3d2bc452674fb32ec97eec75.bindPopup(popup_b3d82c768de3321a8bb3bd19778eb4bf)
+        ;
+
+        
+    
+    
+            circle_marker_590db8fd3d2bc452674fb32ec97eec75.bindTooltip(
+                `<div>
+                     Uranus
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0d883f1b40fdb435dd0043a11cc022d2 = L.circleMarker(
+                [49.2703, -123.135],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkblue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_9588812c45e9cb1987949192ecd3a656);
+        
+    
+        var popup_e071117385ded3b532008007901d2a77 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_78d9633f91e1099b46a6d306fe02c75d = $(`<div id="html_78d9633f91e1099b46a6d306fe02c75d" style="width: 100.0%; height: 100.0%;"><b>Neptune</b><br>22.00 km from Sun (Granville Island / Space Centre finishing line)</div>`)[0];
+                popup_e071117385ded3b532008007901d2a77.setContent(html_78d9633f91e1099b46a6d306fe02c75d);
+            
+        
+
+        circle_marker_0d883f1b40fdb435dd0043a11cc022d2.bindPopup(popup_e071117385ded3b532008007901d2a77)
+        ;
+
+        
+    
+    
+            circle_marker_0d883f1b40fdb435dd0043a11cc022d2.bindTooltip(
+                `<div>
+                     Neptune
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

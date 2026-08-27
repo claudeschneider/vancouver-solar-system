@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vancouver Solar System Walks</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07111f;
+      --card: #10233b;
+      --text: #f5f8ff;
+      --muted: #a8b8cf;
+      --accent: #7cc7ff;
+      --border: #28415f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 3rem 1.25rem;
+      font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, #14345a 0, var(--bg) 48rem);
+    }
+    main { width: min(960px, 100%); margin: 0 auto; }
+    h1 { margin: 0 0 .5rem; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.03em; }
+    .intro { margin: 0 0 2rem; color: var(--muted); max-width: 44rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+    a {
+      display: block;
+      padding: 1.1rem 1.2rem;
+      color: var(--text);
+      text-decoration: none;
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      border: 1px solid var(--border);
+      border-radius: .8rem;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    a:hover, a:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+    strong { display: block; color: var(--accent); margin-bottom: .3rem; }
+    span { display: block; color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Vancouver Solar System Walks</h1>
+    <p class="intro">Interactive maps, route experiments, and planning tools for a solar system walk along the Vancouver Seawall.</p>
+    <section class="grid" aria-label="HTML pages">
+      <a href="vancouver_solar_system_planner.html"><strong>Vancouver Solar System Seawall Planner</strong><span>vancouver_solar_system_planner.html</span></a>
+      <a href="full_seawall_planet_walk.html"><strong>Full Seawall Solar System Walk</strong><span>full_seawall_planet_walk.html</span></a>
+      <a href="vancouver_seawall_even_planets.html"><strong>Vancouver Seawall Solar System Walk</strong><span>vancouver_seawall_even_planets.html</span></a>
+      <a href="vancouver_seawall_perimeter_even_planets_v2.html"><strong>Vancouver Seawall Solar System Walk V2</strong><span>vancouver_seawall_perimeter_even_planets_v2.html</span></a>
+      <a href="vancouver_traced_reference_planets.html"><strong>Traced Vancouver Seawall Solar System</strong><span>vancouver_traced_reference_planets.html</span></a>
+      <a href="vancouver_planet_walk.html"><strong>Vancouver Planet Walk</strong><span>vancouver_planet_walk.html</span></a>
+      <a href="new_traced_red_route_map.html"><strong>Screenshot-traced Vancouver Seawall Route</strong><span>new_traced_red_route_map.html</span></a>
+      <a href="vancouver_red_screenshot_reproduced_vector.html"><strong>Vancouver Red Screenshot Route as Vector</strong><span>vancouver_red_screenshot_reproduced_vector.html</span></a>
+      <a href="seawall_gpx_preview.html"><strong>Seawall GPX Preview</strong><span>seawall_gpx_preview.html</span></a>
+      <a href="ruislip-and-global-inspiration.html"><strong>Ruislip and Global Inspiration Notes</strong><span>ruislip-and-global-inspiration.html</span></a>
+    </section>
+    <footer>All source files, route data, and image assets are available in the public repository.</footer>
+  </main>
+</body>
+</html>
